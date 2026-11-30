@@ -25,7 +25,78 @@
 .feature-view{display:none;margin-top:12px}.feature-view.active{display:block}
 @media(max-width:760px){.modal{padding:18px}.app-tabs{padding-bottom:6px}}
 </style>
+<link rel="stylesheet" href="assets/intro.css">
 </head><body>
+<div id="cinematicIntro"><main class="film" id="film">
+  <div class="topline">
+    <div class="brand"><span class="brand-mark">G</span><span>GEOGRAPHY <i>/</i> XII G</span></div>
+    <button class="skip" id="skip" type="button">Lewati intro <span>↗</span></button>
+  </div>
+  <div class="progress"><span id="progress"></span></div>
+
+  <!-- SCENE 1: SOLAR SYSTEM -->
+  <section class="scene solar-scene active" id="solarScene" aria-label="Delapan planet di tata surya">
+    <div class="starfield"></div><div class="nebula nebula-a"></div><div class="nebula nebula-b"></div>
+    <div class="solar-copy">
+      <p class="eyebrow">BAGIAN 01 · ALAM SEMESTA</p>
+      <h1>Delapan planet.<br><em>Satu tata surya.</em></h1>
+      <p class="intro-line">Perjalanan dimulai dari Matahari, melintasi planet-planet, menuju rumah kita: Bumi.</p>
+      <div class="planet-count"><strong>8</strong><span>PLANET<br>DI TATA SURYA</span></div>
+      <p class="planet-names">Merkurius · Venus · Bumi · Mars<br>Jupiter · Saturnus · Uranus · Neptunus</p>
+    </div>
+
+    <div class="solar-system" aria-hidden="true">
+      <div class="sun"><span>MATAHARI</span></div>
+      <div class="orbit orbit-1"><i class="planet mercury"></i></div>
+      <div class="orbit orbit-2"><i class="planet venus"></i></div>
+      <div class="orbit orbit-3"><i class="planet earth"><b></b></i></div>
+      <div class="orbit orbit-4"><i class="planet mars"></i></div>
+      <div class="orbit orbit-5"><i class="planet jupiter"></i></div>
+      <div class="orbit orbit-6"><i class="planet saturn"><b></b></i></div>
+      <div class="orbit orbit-7"><i class="planet uranus"></i></div>
+      <div class="orbit orbit-8"><i class="planet neptune"></i></div>
+    </div>
+    <div class="scene-foot"><span>MENJELAJAHI TATA SURYA</span><span>01 / 03</span></div>
+    <div class="transition-flash" id="spaceFlash"></div>
+  </section>
+
+  <!-- SCENE 2: EXACT VIDEO PROVIDED BY THE USER -->
+  <section class="scene philosopher-scene" id="philosopherScene" aria-label="Adegan filsuf dari video referensi">
+    <div class="video-backdrop"></div>
+    <div class="video-frame">
+      <video id="philosopherVideo" playsinline preload="auto" muted>
+        <source src="assets/adegan-filsuf-referensi.mp4" type="video/mp4">
+        Browser ini tidak mendukung pemutaran video.
+      </video>
+      <div class="video-shade"></div>
+    </div>
+    <div class="video-heading">
+      <p class="eyebrow">BAGIAN 02 · DUNIA PEMIKIRAN</p>
+      <h2>Dari alam,<br><em>menuju pengetahuan.</em></h2>
+    </div>
+    <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false">♫ Suara mati</button>
+    <button class="play-video" id="playVideo" type="button" hidden>Putar adegan filsuf <span>▶</span></button>
+    <div class="scene-foot"><span>FILSAFAT · ARSITEKTUR · PENGETAHUAN</span><span>02 / 03</span></div>
+  </section>
+
+  <!-- SCENE 3: GREEN BRAND HAND-OFF -->
+  <section class="scene welcome-scene" id="welcomeScene" aria-label="Masuk ke Absensi Geografi XII G">
+    <div class="welcome-orbit orbit-a"></div><div class="welcome-orbit orbit-b"></div>
+    <div class="welcome-content">
+      <div class="earth-mark"><span></span></div>
+      <p class="eyebrow">KELAS XII G · TAHUN AJARAN 2026/2027</p>
+      <h2>ABSENSI<br><em>GEOGRAFI</em></h2>
+      <p class="welcome-copy">Jelajahi dunia, kenali pengetahuan,<br>bangun kedisiplinan.</p>
+      <a class="enter" id="enter" href="https://manalumlu51-bit.github.io/Absensi-Geografi-XIIG-Tahun-2026-2027/">
+        MASUK KE WEBSITE <span>↗</span>
+      </a>
+      <p class="welcome-note">SISTEM KEHADIRAN SISWA · XII G</p>
+    </div>
+    <div class="scene-foot"><span>ARS · NATURA · SCIENTIA</span><span>03 / 03</span></div>
+  </section>
+  <div class="grain"></div>
+</main></div>
+
 <header class="top" id="top"><div class="brand"><div class="logo">🌏</div><div><h1>Absensi Geografi</h1><p>Kelas XII G · Sistem Kehadiran Siswa</p></div></div><div class="top-right">TAHUN AJARAN<br><b>2026 / 2027</b><br><button class="btn" id="loginOpen">Login Pengelola</button><button class="btn" id="logoutBtn" style="display:none">Keluar</button></div></header>
 <main class="wrap"><section class="welcome"><div><h2>Selamat datang 👋</h2><p>Kelola kehadiran kelas XII G dengan lebih mudah. Pantau ringkasan, aktivitas terbaru, dan laporan absensi dalam satu tempat.</p></div><div class="year-pill">TA 2026/2027</div></section>
 <div class="toolbar"><h3>Ringkasan Kehadiran</h3><select id="monthSelect" class="select" aria-label="Pilih bulan laporan"></select></div>
@@ -82,8 +153,9 @@
 <nav class="mobile-nav" aria-label="Navigasi utama"><a href="#top" aria-label="Beranda">⌂<small>Beranda</small></a><a href="#featurePanel" id="navStudents" aria-label="Siswa">♙<small>Siswa</small></a><a href="#featurePanel" id="navQR" aria-label="QR Absensi">▦<small>QR</small></a><a href="#featurePanel" id="navReports" aria-label="Laporan">◷<small>Laporan</small></a></nav>
 <style>.mobile-nav{display:none}@media(max-width:760px){.mobile-nav{position:fixed;z-index:10;bottom:10px;left:12px;right:12px;height:62px;border-radius:28px;background:#e4f2dc;box-shadow:0 5px 22px #263b2520;display:flex;align-items:center;justify-content:space-around;padding:5px 10px}.mobile-nav a{min-width:58px;text-decoration:none;color:#405b43;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:21px}.mobile-nav small{font-size:10px;font-weight:600}}</style>
 <script>
-const SUPABASE_URL='https://jzcmwefyioezabwsxoty.supabase.co';
-const SUPABASE_KEY='sb_publishable_D4Tfj0h4G8YUKHJsr5yFLQ_ekxFrBAH';
+const SUPABASE_URL = "https://jzcmwefyioezabwsxoty.supabase.co";
+
+const SUPABASE_KEY = "sb_publishable_D4Tfj0h4g8YUKHJsr5yFLQ_ekxFrBAH";
 const SITE_URL='https://manalumlu51-bit.github.io/Absensi-Geografi-XIIG-Tahun-2026-2027/';
 const $=id=>document.getElementById(id);
 let sb=null, activeScanner=null, reportRows=[];
@@ -137,4 +209,5 @@ $('saveNewPassword').onclick=async()=>{const p=$('newPassword').value,c=$('confi
 $('closeFeature').onclick=()=>{$('featurePanel').style.display='none'};
 (async()=>{await loadDashboard();const {data:{session}}=await sb.auth.getSession();if(window.location.hash.includes('type=recovery')||window.location.search.includes('code=')){$('recoveryModal').classList.add('show');}sb.auth.onAuthStateChange((event,session)=>{window.__absensiSession=session;if(event==='PASSWORD_RECOVERY')$('recoveryModal').classList.add('show');});})();
 </script>
+<script src="assets/intro.js" defer></script>
 </body></html>
